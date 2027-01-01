@@ -63,6 +63,11 @@ public interface PlaylistDao {
     @Query("UPDATE playlist SET isUniversal = :isUniversal WHERE id = :playlistId")
     void updateVisibility(String playlistId, Boolean isUniversal);
 
+    @Query("SELECT p.* FROM playlist p " +
+       "INNER JOIN pinned_playlist pp ON p.id = pp.playlistId " +
+       "ORDER BY p.name COLLATE NOCASE")
+    LiveData<List<Playlist>> getFavePlaylists();
+
     /**
      * Full list query used by PlaylistCatalogueFragment.
      */

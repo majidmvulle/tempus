@@ -390,6 +390,10 @@ Two things to know:
 - A playlist has to keep at least one track. A save that would leave it empty is refused and the editor says so, use Delete if you want the playlist gone.
 - Saving needs the server. The editor will not save from the offline cache, because writing that older copy back would drop anything added to the playlist since it was cached.
 
+### Fave playlists on Home
+
+Long-press a playlist and tap **Add to faves** to show it in the **Fave playlists** row on Home, with its cover and description. Long-press it there to take it out again. The row is hidden while you have no faves. This suits playlists that something else keeps up to date, such as daily mixes.
+
 ### Sorting playlists
 
 Open the full playlist list with **See all** next to Playlists on Home or Library, and tap the sort button to change the order. The same choice is under **Settings → Playlist → Playlist sorting**. It also orders the Playlists row on Home, which shows up to 20 playlists, and the list you pick from when you add songs to a playlist. Tempus remembers it.

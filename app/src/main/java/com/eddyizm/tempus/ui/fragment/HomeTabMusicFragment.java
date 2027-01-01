@@ -52,6 +52,7 @@ import com.eddyizm.tempus.ui.adapter.ArtistAdapter;
 import com.eddyizm.tempus.ui.adapter.ArtistHorizontalAdapter;
 import com.eddyizm.tempus.ui.adapter.DiscoverSongAdapter;
 import com.eddyizm.tempus.ui.adapter.ContinueListeningAdapter;
+import com.eddyizm.tempus.ui.adapter.FavePlaylistAdapter;
 import com.eddyizm.tempus.ui.adapter.PlaylistHorizontalAdapter;
 import com.eddyizm.tempus.ui.adapter.ShareHorizontalAdapter;
 import com.eddyizm.tempus.ui.adapter.SimilarTrackAdapter;
@@ -134,6 +135,7 @@ public class HomeTabMusicFragment extends Fragment implements ClickCallback {
         initSyncStarredArtistsView();
         initDiscoverSongSlideView();
         initContinueListening();
+        initFavePlaylistsView();
         initSimilarSongView();
         initArtistRadio();
         initArtistBestOf();
@@ -643,6 +645,22 @@ public class HomeTabMusicFragment extends Fragment implements ClickCallback {
                 continueListeningAdapter.setItems(synced);
             }
         });
+    }
+
+    private void initFavePlaylistsView() {
+        if (homeViewModel.checkHomeSectorVisibility(Constants.HOME_SECTOR_FAVE_PLAYLISTS)) return;
+
+        bind.favePlaylistsRecyclerView.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
+        bind.favePlaylistsRecyclerView.setHasFixedSize(true);
+
+        FavePlaylistAdapter favePlaylistAdapter = new FavePlaylistAdapter(this);
+        bind.favePlaylistsRecyclerView.setAdapter(favePlaylistAdapter);
+        homeViewModel.getFavePlaylists().observe(getViewLifecycleOwner(), playlists -> {
+            bind.homeFavePlaylistsSector.setVisibility(playlists.isEmpty() ? View.GONE : View.VISIBLE);
+            favePlaylistAdapter.setItems(playlists);
+        });
+
+        new CustomLinearSnapHelper().attachToRecyclerView(bind.favePlaylistsRecyclerView);
     }
 
     private void initSimilarSongView() {
@@ -1169,6 +1187,9 @@ public class HomeTabMusicFragment extends Fragment implements ClickCallback {
                     break;
                 case Constants.HOME_SECTOR_CONTINUE_LISTENING:
                     desired.add(bind.homeContinueListeningSector);
+                    break;
+                case Constants.HOME_SECTOR_FAVE_PLAYLISTS:
+                    desired.add(bind.homeFavePlaylistsSector);
                     break;
                 case Constants.HOME_SECTOR_MADE_FOR_YOU:
                     desired.add(bind.homeSimilarTracksSector);

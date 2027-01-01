@@ -182,6 +182,10 @@ public class PlaylistRepository {
         return playlistDao.getSortedPlaylistsPreview(sortOrder, limit);
     }
 
+    public LiveData<List<Playlist>> getFavePlaylists() {
+        return playlistDao.getFavePlaylists();
+    }
+
     public MutableLiveData<List<Child>> getPlaylistSongs(String id) {
         return getPlaylistSongs(id, true);
     }

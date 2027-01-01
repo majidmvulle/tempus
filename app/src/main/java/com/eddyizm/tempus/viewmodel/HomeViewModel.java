@@ -3,12 +3,14 @@ package com.eddyizm.tempus.viewmodel;
 import android.app.Application;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.OptIn;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.Transformations;
+import androidx.media3.common.util.UnstableApi;
 
 import com.eddyizm.tempus.R;
 import com.eddyizm.tempus.interfaces.StarCallback;
@@ -283,6 +285,12 @@ public class HomeViewModel extends AndroidViewModel {
         return pinnedPlaylists;
     }
 
+    @OptIn(markerClass = UnstableApi.class)
+    public LiveData<List<Playlist>> getFavePlaylists() {
+        playlistRepository.refreshAllPlaylists();
+        return playlistRepository.getFavePlaylists();
+    }
+
     public void refreshPinnedPlaylists() {
         playlistSortOrder.setValue(Preferences.getHomeSortPlaylists());
     }
@@ -453,6 +461,11 @@ public class HomeViewModel extends AndroidViewModel {
             // Migrate saved layouts that predate the Continue listening sector.
             if (sectors != null && sectors.stream().noneMatch(s -> Constants.HOME_SECTOR_CONTINUE_LISTENING.equals(s.getId()))) {
                 sectors.add(new HomeSector(Constants.HOME_SECTOR_CONTINUE_LISTENING, getApplication().getString(R.string.home_title_continue_listening), true, 2));
+                Preferences.setHomeSectorList(sectors);
+            }
+            // Migrate saved layouts that predate the Fave playlists sector.
+            if (sectors != null && sectors.stream().noneMatch(s -> Constants.HOME_SECTOR_FAVE_PLAYLISTS.equals(s.getId()))) {
+                sectors.add(new HomeSector(Constants.HOME_SECTOR_FAVE_PLAYLISTS, getApplication().getString(R.string.home_title_fave_playlists), true, 2));
                 Preferences.setHomeSectorList(sectors);
             }
         }
